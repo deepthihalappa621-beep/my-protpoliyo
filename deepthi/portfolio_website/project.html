@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Details ? DEEPTHI LH</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body.project-page {
+      margin: 0;
+      min-height: 100vh;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(255, 79, 163, 0.36), transparent 44%),
+        radial-gradient(circle at 88% 82%, rgba(20, 241, 217, 0.28), transparent 46%),
+        linear-gradient(135deg, #160529 0%, #19123d 48%, #052630 100%);
+      background-attachment: fixed;
+    }
+    .project-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .project-card {
+      background: rgba(12, 14, 30, 0.78);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      padding: 34px;
+      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.55);
+    }
+    .meta-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 3px solid #f472b6;
+      border-radius: 14px;
+      padding: 16px 18px;
+      height: 100%;
+    }
+    .meta-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #f9a8d4;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .stack-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(45, 212, 191, 0.16);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      color: #99f6e4;
+      margin: 0 6px 6px 0;
+    }
+  </style>
+</head>
+<body class="project-page">
+  <div class="project-shell">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <a href="index.html#originals" class="btn btn-sm btn-outline-light rounded-pill px-3">&larr; Back to Projects</a>
+      <div class="d-flex gap-2 flex-wrap">
+        <a href="play_info.html" class="btn btn-sm btn-outline-info rounded-pill px-3">Play Information</a>
+        <a href="resume.html" class="btn btn-sm btn-light fw-bold text-dark rounded-pill px-3">Resume</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="small fw-bold text-uppercase mb-1" style="letter-spacing:.2em;color:#fde047;" id="projBadge">D Series Original</div>
+      <h1 class="display-6 fw-extrabold text-white mb-2" id="projTitle">Project</h1>
+      <p class="lead text-light opacity-90 mb-4" id="projSummary"></p>
+
+      <div class="mb-4" id="projStack"></div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-6">
+          <div class="meta-box">
+            <div class="meta-label">Problem &amp; Goal</div>
+            <div class="small text-light" id="projProblem"></div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="meta-box" style="border-left-color:#2dd4bf;">
+            <div class="meta-label" style="color:#5eead4;">Architecture &amp; Flow</div>
+            <div class="small text-light" id="projArch"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meta-box mb-4" style="border-left-color:#fbbf24;">
+        <div class="meta-label" style="color:#fde047;">Key Features &amp; Outcomes</div>
+        <ul class="mb-0 ps-3 small text-light" id="projFeatures"></ul>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2" id="projSwitcher"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PROJECTS = {
+        "snap-vanish": {
+          badge: "Privacy & Media",
+          title: "Snap Vanish",
+          summary: "Ephemeral media and view-once sharing experience built around time-to-live (TTL) expiration and controlled access.",
+          stack: ["Python", "Flask", "HTML5", "CSS3", "JavaScript", "TTL Links"],
+          problem: "Standard file shares linger indefinitely, exposing sensitive screenshots or temporary notes.",
+          arch: "Upload pipeline generates expiring tokens with server-side view counters and automatic cleanup rules.",
+          features: [
+            "One-time view enforcement and configurable expiration timers",
+            "Clean responsive interface with clear status feedback",
+            "Designed for quick ephemeral handoffs without clutter"
+          ]
+        },
+        "schemesathi-ai": {
+          badge: "Civic AI Assistant",
+          title: "SchemeSathi AI",
+          summary: "Multilingual Flask AI assistant helping citizens discover government schemes and scholarships with sector, state, and category filters.",
+          stack: ["Python", "Flask", "Voice Input", "File Upload", "English", "Hindi", "Kannada"],
+          problem: "Scheme eligibility rules are scattered across portals and hard to navigate in regional languages.",
+          arch: "Filterable query layer paired with speech/document inputs and localized response formatting.",
+          features: [
+            "Multilingual support across English, Hindi, and Kannada",
+            "Sector, state, and category filtering for faster discovery",
+            "Voice input and document upload support"
+          ]
+        },
+        "nexa-ai": {
+          badge: "Multi-Model AI",
+          title: "NEXA AI",
+          summary: "Full-stack AI workspace integrating OpenAI, Google Gemini, and Anthropic Claude APIs with SQLite persistence and authentication.",
+          stack: ["Python", "Flask", "SQLite", "Auth", "Document Upload", "Multi-LLM APIs"],
+          problem: "Switching between separate AI tools fragments chat history, prompts, and uploaded files.",
+          arch: "Unified Flask backend routing prompts across providers while storing sessions and user accounts in SQLite.",
+          features: [
+            "User authentication and persistent conversation history",
+            "Document upload workflow for grounded Q&A",
+            "Consistent UI across multiple model backends"
+          ]
+        },
+        "campusnaukri": {
+          badge: "Career Portal",
+          title: "CampusNaukri",
+          summary: "Student registration and job portal built with PHP and MySQL, configured for local XAMPP development and Render deployment.",
+          stack: ["PHP", "MySQL", "Bootstrap 5", "jQuery", "XAMPP", "Render"],
+          problem: "Campus placement listings and student profiles often lack a single lightweight tracking portal.",
+          arch: "Relational MySQL schema with parameterized PHP queries, role-aware views, and form validation.",
+          features: [
+            "Student registration, profile management, and job browsing",
+            "Structured database schema ready for cloud hosting",
+            "Responsive Bootstrap 5 layout"
+          ]
+        },
+        "ai-smart-attendance": {
+          badge: "Computer Vision",
+          title: "AI Smart Attendance",
+          summary: "Classroom attendance system using Python, Flask, OpenCV face recognition, and MySQL to reduce manual roll-call overhead.",
+          stack: ["Python", "Flask", "OpenCV", "Face Recognition", "MySQL"],
+          problem: "Manual attendance slows down lectures and is prone to transcription errors.",
+          arch: "Camera capture and face-encoding pipeline matched against enrolled records with timestamped MySQL logs.",
+          features: [
+            "Automated recognition and duplicate-entry prevention",
+            "Exportable attendance records by date and session",
+            "Flask dashboard for quick verification"
+          ]
+        },
+        "jdg-club-portal": {
+          badge: "Campus Community",
+          title: "JDG Club ? RIT Portal",
+          summary: "Club portal for RIT Hassan using Flask, SQLite, Google OAuth, and CSRF-protected role-based dashboards.",
+          stack: ["Python", "Flask", "SQLite", "Google OAuth", "CSRF Protection", "RBAC"],
+          problem: "Student clubs need verified sign-in and separate permissions for members and organizers.",
+          arch: "OAuth onboarding linked to SQLite role tables with CSRF tokens on state-changing routes.",
+          features: [
+            "Google OAuth sign-in and role-based dashboards",
+            "CSRF-protected forms and structured event updates",
+            "Tailored for RIT Hassan CSE community workflows"
+          ]
+        },
+        "kodagu-ecotrail": {
+          badge: "Travel & Utility",
+          title: "Kodagu EcoTrail",
+          summary: "Offline-first Kodagu travel checklist and eco-conscious route companion tailored for hill-station trips.",
+          stack: ["HTML5", "CSS3", "JavaScript", "LocalStorage", "Responsive UI"],
+          problem: "Mobile signal drops in Kodagu estates and viewpoints can lock travelers out of notes.",
+          arch: "Client-side state persistence with categorized packing and trail checklists.",
+          features: [
+            "Works reliably with intermittent connectivity",
+            "Focused on Kodagu destinations and responsible travel",
+            "Fast mobile-first checklist toggles"
+          ]
+        },
+        "studypulse-notes-vault": {
+          badge: "Academic Tool",
+          title: "StudyPulse Notes Vault",
+          summary: "Semester revision and notes organizer built to keep subjects, case studies, and exam prep easy to scan.",
+          stack: ["HTML5", "CSS3", "Bootstrap 5", "JavaScript", "JSON/Storage"],
+          problem: "Lecture notes, lab snippets, and case studies get scattered across folders before exams.",
+          arch: "Subject-indexed vault with quick filtering and structured revision cards.",
+          features: [
+            "Clean separation by semester and subject",
+            "Fast search and distraction-free reading view",
+            "Built for CSE exam preparation"
+          ]
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const keys = Object.keys(PROJECTS);
+      const slug = PROJECTS[params.get("slug")] ? params.get("slug") : keys[0];
+      const p = PROJECTS[slug];
+
+      document.title = p.title + " ? Project Details";
+      document.getElementById("projBadge").textContent = p.badge;
+      document.getElementById("projTitle").textContent = p.title;
+      document.getElementById("projSummary").textContent = p.summary;
+      document.getElementById("projProblem").textContent = p.problem;
+      document.getElementById("projArch").textContent = p.arch;
+      document.getElementById("projStack").innerHTML = p.stack.map(t => '<span class="stack-pill">' + t + '</span>').join("");
+      document.getElementById("projFeatures").innerHTML = p.features.map(f => '<li class="mb-1">' + f + '</li>').join("");
+
+      const sw = document.getElementById("projSwitcher");
+      sw.innerHTML = keys.map(k => {
+        const active = k === slug ? "btn-warning text-dark fw-bold" : "btn-outline-light";
+        return '<a href="project.html?slug=' + k + '" class="btn btn-sm ' + active + ' rounded-pill px-3">' + PROJECTS[k].title + '</a>';
+      }).join("");
+    })();
+  </script>
+</body>
+</html>

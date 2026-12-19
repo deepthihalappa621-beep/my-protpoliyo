@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play Information ? DEEPTHI LH</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body.play-info-page {
+      margin: 0;
+      min-height: 100vh;
+      color: #fff;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(255, 79, 163, 0.42), transparent 44%),
+        radial-gradient(circle at 88% 82%, rgba(20, 241, 217, 0.34), transparent 46%),
+        radial-gradient(circle at 60% 10%, rgba(251, 191, 36, 0.22), transparent 38%),
+        linear-gradient(135deg, #160529 0%, #19123d 48%, #052630 100%);
+      background-attachment: fixed;
+    }
+    .play-split {
+      display: grid;
+      grid-template-columns: 1.14fr 0.86fr;
+      min-height: 100vh;
+    }
+    .play-info-col {
+      padding: 32px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      background: transparent;
+    }
+    .play-photo-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      gap: 14px;
+      background: transparent;
+    }
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      height: 78vh;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 138, 200, 0.75);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75), 0 0 48px rgba(255, 79, 163, 0.28);
+      background: rgba(15, 18, 38, 0.85);
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      animation: photoZoomPulse 10s ease-in-out infinite alternate;
+    }
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: linear-gradient(160deg, rgba(131, 24, 67, 0.75), rgba(13, 148, 136, 0.65));
+    }
+    .photo-fallback.show { display: flex; }
+    @keyframes photoZoomPulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+    .center-sheet-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 0;
+    }
+    .info-sheet {
+      width: 100%;
+      max-width: 660px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 16px 8px;
+    }
+    .sheet-heading {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2.1rem, 3.6vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      background: linear-gradient(90deg, #ff79c6, #fde047, #5eead4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+      animation: zoomInHeading 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .sheet-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .zoom-line {
+      margin: 0;
+      font-size: clamp(1.12rem, 1.8vw, 1.38rem);
+      font-weight: 700;
+      line-height: 1.5;
+      color: #ffffff;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      animation: zoomInLine 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes zoomInHeading {
+      0% { opacity: 0; transform: scale(0.72); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes zoomInLine {
+      0% { opacity: 0; transform: scale(0.78); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .cert-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30000;
+      background: rgba(6, 8, 20, 0.84);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .cert-modal-backdrop.open { display: flex; }
+    .cert-modal-panel {
+      width: min(720px, 100%);
+      max-height: 85vh;
+      overflow-y: auto;
+      background: linear-gradient(155deg, #24093d, #092836);
+      border: 1px solid rgba(253, 224, 71, 0.55);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
+    }
+    .cert-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-left: 4px solid #fde047;
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 920px) {
+      .play-split { grid-template-columns: 1fr; }
+      .play-photo-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      gap: 14px;
+      background: transparent;
+    }
+      .photo-frame { height: 46vh; max-width: 340px; }
+      .play-info-col {
+      padding: 32px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      background: transparent;
+    }
+    }
+  </style>
+
+    <style>
+      body.play-info-page, .play-split, .play-info-col, .play-photo-col {
+        background: radial-gradient(circle at 12% 16%, rgba(255, 79, 163, 0.42), transparent 44%),
+        radial-gradient(circle at 88% 82%, rgba(20, 241, 217, 0.34), transparent 46%),
+        radial-gradient(circle at 60% 10%, rgba(251, 191, 36, 0.22), transparent 38%),
+        linear-gradient(135deg, #160529 0%, #19123d 48%, #052630 100%) !important;
+        background-attachment: fixed !important;
+      }
+      .play-info-col * , .info-sheet, .sheet-lines p, .zoom-line {
+        font-weight: 800 !important;
+      }
+      .center-sheet-wrap {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+    
+</head>
+<body class="play-info-page">
+  <div class="play-split">
+    <div class="play-info-col">
+      <div class="w-100 d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span class="badge rounded-pill px-3 py-2 fw-bold" style="background:linear-gradient(90deg,#ff4fa3,#fbbf24);color:#120720;letter-spacing:.12em;" id="slideCounter">SLIDE 01 / 10</span>
+        <a href="index.html" class="btn btn-sm btn-outline-light rounded-pill px-3">&larr; Back to Home</a>
+      </div>
+
+      <div class="center-sheet-wrap">
+        <div class="info-sheet" id="infoSheet">
+          <div class="sheet-heading" id="sheetHeading">Identity</div>
+          <div class="sheet-lines" id="sheetLines"></div>
+          <div class="mt-4 d-none gap-2 flex-wrap" id="certActions">
+            <button type="button" class="btn fw-bold px-4" style="background:linear-gradient(90deg,#fde047,#ff79c6);color:#140724;" id="viewCertBtn">View Certificate</button>
+            <a href="resume.html" class="btn btn-outline-light px-4">Open Resume</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-100 d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-sm btn-outline-light" id="prevBtn">&lsaquo; Prev</button>
+          <button type="button" class="btn btn-sm fw-bold px-3" style="background:#5eead4;color:#062329;" id="pauseBtn">Pause</button>
+          <button type="button" class="btn btn-sm btn-outline-light" id="nextBtn">Next &rsaquo;</button>
+          <button type="button" class="btn btn-sm btn-outline-warning" id="replayBtn">Replay</button>
+        </div>
+        <span class="small fw-semibold" style="color:#fde047;" id="statusText">Auto-playing (2s)</span>
+      </div>
+    </div>
+
+    <div class="play-photo-col">
+      <div class="photo-frame">
+        <img id="portraitImg" src="images/dph_play_info.jpg" alt="DEEPTHI LH">
+        <div class="photo-fallback" id="photoFallback">
+          <div class="fw-bold fs-5 mb-2">Save Your Portrait</div>
+          <div class="small text-light opacity-90 mb-3">Put your image at <code>images/dph_play_info.jpg</code> or pick it below to preview immediately.</div>
+          <label class="btn btn-sm btn-warning fw-bold text-dark px-3">
+            Choose Photo
+            <input type="file" id="photoPicker" accept="image/*" hidden>
+          </label>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap gap-2 justify-content-center">
+        <label class="btn btn-sm btn-outline-light rounded-pill px-3 mb-0">
+          Change Photo
+          <input type="file" id="photoPickerAlt" accept="image/*" hidden>
+        </label>
+        <a href="index.html" class="btn btn-light fw-bold rounded-pill px-4">BACK TO HOME</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cert-modal-backdrop" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="cert-modal-panel">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <div class="small fw-bold text-uppercase" style="letter-spacing:.2em;color:#fde047;">Verified Credentials</div>
+          <h3 class="h4 fw-bold text-white mb-0" id="certModalTitle">Certificates List</h3>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-light rounded-pill px-3" id="closeCertModal">Close</button>
+      </div>
+
+      <div class="cert-item">
+        <div class="fw-bold text-white">CODESTORM-2026 Hackathon</div>
+        <div class="small text-light opacity-75">GDG on Campus, RIT Hassan &bull; ID: CS26171</div>
+      </div>
+      <div class="cert-item">
+        <div class="fw-bold text-white">TECHNOVATE-26 Codothon</div>
+        <div class="small text-light opacity-75">Inter-Collegiate Coding Competition &bull; RIT Hassan</div>
+      </div>
+      <div class="cert-item">
+        <div class="fw-bold text-white">Oasis Infobyte Fellowship</div>
+        <div class="small text-light opacity-75">Web Development &amp; Designing Internship &bull; ID: OIB/R2/IP2701</div>
+      </div>
+      <div class="cert-item">
+        <div class="fw-bold text-white">Infosys Springboard Certifications</div>
+        <div class="small text-light opacity-75">HTML5 &bull; Automata Theory &bull; Turing &amp; Complexity Classes</div>
+      </div>
+      <div class="cert-item">
+        <div class="fw-bold text-white">SoloLearn ? Introduction to Python</div>
+        <div class="small text-light opacity-75">Certificate ID: CC-JY4OEIJY</div>
+      </div>
+      <div class="cert-item">
+        <div class="fw-bold text-white">European Patent EP 0436257 Case Study</div>
+        <div class="small text-light opacity-75">The Neem Patent Case: Biopiracy, Traditional Knowledge &amp; IPR</div>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <a href="certificate.html" class="btn btn-warning fw-bold text-dark px-4">Open Full Certificates Page</a>
+        <a href="resume.html" class="btn btn-outline-light px-4">View Resume</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const img = document.getElementById("portraitImg");
+      const fallback = document.getElementById("photoFallback");
+      const candidates = [
+        "images/dph_play_info.jpg",
+        "images/intro_portrait.jpg",
+        "images/portrait.png",
+        "images/portrait.jpg",
+        "images/profile.jpg"
+      ];
+      const saved = localStorage.getItem("dph_play_photo_override");
+      let cIdx = 0;
+
+      function tryNextImage() {
+        if (saved) { img.src = saved; return; }
+        if (cIdx < candidates.length) { img.src = candidates[cIdx++]; }
+        else { img.style.display = "none"; fallback.classList.add("show"); }
+      }
+      img.addEventListener("error", tryNextImage);
+      img.addEventListener("load", () => { img.style.display = "block"; fallback.classList.remove("show"); });
+      tryNextImage();
+
+      function handleFile(input) {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          localStorage.setItem("dph_play_photo_override", reader.result);
+          img.src = reader.result;
+          img.style.display = "block";
+          fallback.classList.remove("show");
+        };
+        reader.readAsDataURL(file);
+      }
+      document.getElementById("photoPicker").addEventListener("change", (e) => handleFile(e.target));
+      document.getElementById("photoPickerAlt").addEventListener("change", (e) => handleFile(e.target));
+
+      const slides = [
+        {
+          heading: "Identity",
+          lines: [
+            "Name: DEEPTHI LH (DPH)",
+            "USN: 4RA24CS028",
+            "Role: Fresher Full-Stack Web & AI Developer",
+            "Program: B.E. Computer Science & Engineering"
+          ]
+        },
+        {
+          heading: "Birth & Origin",
+          lines: [
+            "Date of Birth: 3rd May 2006",
+            "Native Place: Kodagu, Karnataka, India",
+            "Background: Disciplined, structured, hands-on builder",
+            "Mindset: End-to-end schema design to cloud deployment"
+          ]
+        },
+        {
+          heading: "High School",
+          lines: [
+            "School: SKS English Medium High School",
+            "Location: Kodlipet, Kodagu",
+            "Examination: SSLC / 10th Standard",
+            "Score: 94.88%"
+          ]
+        },
+        {
+          heading: "Pre-University",
+          lines: [
+            "College: BGS PU College",
+            "Location: Periyapatna",
+            "Examination: 12th / PU Board",
+            "Score: 93%"
+          ]
+        },
+        {
+          heading: "Engineering College",
+          lines: [
+            "Institution: Rajeev Institute of Technology, Hassan",
+            "Degree Tenure: 2024?2028 (Currently 5th Semester)",
+            "Core Subjects: Data Structures, Web Tech, AI, Research",
+            "Workflow: Visual Studio Code, MySQL, GitHub, Render"
+          ]
+        },
+        {
+          heading: "Frontend Stack",
+          lines: [
+            "Markup & Styling: HTML5, CSS3, Bootstrap 5",
+            "Scripting: JavaScript, jQuery",
+            "Focus: Responsive layouts and clean visual hierarchy",
+            "Delivery: Zero clutter, consistent dark/botanical themes"
+          ]
+        },
+        {
+          heading: "Backend & Databases",
+          lines: [
+            "Languages: Python, Flask, Django, Django REST, PHP, Java, C",
+            "PHP Patterns: PDO and MySQLi",
+            "Databases: MySQL (XAMPP 3307) and SQLite",
+            "Vision & AI: OpenCV face recognition and LLM integrations"
+          ]
+        },
+        {
+          heading: "Projects",
+          lines: [
+            "Privacy & AI: Snap Vanish, SchemeSathi AI, NEXA AI",
+            "Portals: CampusNaukri and JDG Club RIT Portal",
+            "Vision: AI Smart Attendance System",
+            "Utilities: Kodagu EcoTrail and StudyPulse Notes Vault"
+          ]
+        },
+        {
+          heading: "Achievements & Certificates",
+          lines: [
+            "Hackathons: CODESTORM-2026 (CS26171) & TECHNOVATE-26",
+            "Fellowship: Oasis Infobyte Web Dev (OIB/R2/IP2701)",
+            "Courses: Infosys Springboard & SoloLearn Python (CC-JY4OEIJY)",
+            "IPR Case Study: European Patent EP 0436257 (Neem Patent)"
+          ]
+        },
+        {
+          heading: "Contact & Certificates",
+          lines: [
+            "Email: deepthihalappa621@gmail.com",
+            "GitHub: github.com/deepthihalappa621-beep",
+            "LinkedIn: linkedin.com/in/deepthi-halappa-a84998334",
+            "Instagram: @deepthi_halappa ? Click View Certificate below"
+          ]
+        }
+      ];
+
+      const sheet = document.getElementById("infoSheet");
+      const counterEl = document.getElementById("slideCounter");
+      const headingEl = document.getElementById("sheetHeading");
+      const linesEl = document.getElementById("sheetLines");
+      const certActions = document.getElementById("certActions");
+      const statusEl = document.getElementById("statusText");
+      const pauseBtn = document.getElementById("pauseBtn");
+      const certModal = document.getElementById("certModal");
+
+      let idx = 0, paused = false, timer = null;
+
+      function render() {
+        const s = slides[idx];
+        counterEl.textContent = "SLIDE " + String(idx + 1).padStart(2, "0") + " / 10";
+
+        headingEl.style.animation = "none";
+        void headingEl.offsetWidth;
+        headingEl.textContent = s.heading;
+        headingEl.style.animation = "";
+
+        linesEl.innerHTML = s.lines.map((line, i) => {
+          const delay = (0.08 + i * 0.08).toFixed(2);
+          return '<p class="zoom-line" style="animation-delay:' + delay + 's;">' + line + '</p>';
+        }).join("");
+
+        const isLast = idx === slides.length - 1;
+        certActions.classList.toggle("d-none", !isLast);
+        certActions.classList.toggle("d-flex", isLast);
+      }
+
+      function schedule() {
+        clearTimeout(timer);
+        if (paused) { statusEl.textContent = "Paused"; return; }
+        if (idx >= slides.length - 1) { statusEl.textContent = "View Certificate ready"; return; }
+        statusEl.textContent = "Auto-playing (2s)";
+        timer = setTimeout(() => { idx += 1; render(); schedule(); }, 2000);
+      }
+
+      function goTo(n, keepAuto) {
+        idx = (n + slides.length) % slides.length;
+        if (!keepAuto) paused = true;
+        pauseBtn.textContent = paused ? "Resume" : "Pause";
+        render();
+        schedule();
+      }
+
+      document.getElementById("prevBtn").addEventListener("click", () => goTo(idx - 1, false));
+      document.getElementById("nextBtn").addEventListener("click", () => goTo(idx + 1, false));
+      pauseBtn.addEventListener("click", () => { paused = !paused; pauseBtn.textContent = paused ? "Resume" : "Pause"; schedule(); });
+      document.getElementById("replayBtn").addEventListener("click", () => { idx = 0; paused = false; pauseBtn.textContent = "Pause"; render(); schedule(); });
+
+      document.getElementById("viewCertBtn").addEventListener("click", () => {
+        paused = true;
+        pauseBtn.textContent = "Resume";
+        clearTimeout(timer);
+        statusEl.textContent = "Certificates list open";
+        certModal.classList.add("open");
+      });
+      document.getElementById("closeCertModal").addEventListener("click", () => certModal.classList.remove("open"));
+      certModal.addEventListener("click", (e) => { if (e.target === certModal) certModal.classList.remove("open"); });
+
+      render();
+      schedule();
+    })();
+  </script>
+</body>
+</html>

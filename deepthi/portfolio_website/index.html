@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEEPTHI LH — D Series Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/series.css" />
+</head>
+<body>
+  <div id="introSplash">
+    <button type="button" class="skip-intro-btn" id="skipIntroBtn">Skip Intro</button>
+    <div class="splash-zoom-wrap">
+      <img src="images/intro_portrait.jpg" alt="DEEPTHI LH" onerror="this.src='images/portrait.png'">
+    </div>
+    <h1 class="splash-name-upper">DEEPTHI LH</h1>
+    <div class="splash-college-sub">Rajeev Institute of Technology, Hassan</div>
+  </div>
+
+  <nav class="series-nav">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-4">
+        <a href="#home" class="d-logo"><b>D</b><span>SERIES</span></a>
+        <div class="nav-pills-wrap d-none d-lg-flex gap-3">
+          <a href="#home">Home</a>
+          <a href="#originals">Projects</a>
+          <a href="#moments">Achievements</a>
+          <a href="#about">About Me</a>
+          <a href="#certified">Certificates</a>
+          <a href="resume.html">Resume</a>
+          <a href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <a type="button" class="btn btn-sm btn-danger fw-bold px-3" href="play_info.html">&#9654; Play Information</a>
+        <span class="avatar-badge">D</span>
+      </div>
+    </div>
+  </nav>
+
+  <section id="home" class="hero-banner">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-7">
+          <div class="d-logo mb-1"><b>D</b><span>SERIES</span></div>
+          <h1 class="hero-mega">DEEPTHI LH</h1>
+          <div class="meta-pills">
+            <span>2024 – 2028</span>
+            <span>B.E. CSE &bull; 5th Sem</span>
+            <span>8+ Projects</span>
+            <span>7 Certificates</span>
+          </div>
+          <p class="text-secondary fs-6 mb-4" style="max-width:560px;">
+            Fresher Computer Science &amp; Engineering student at Rajeev Institute of Technology, Hassan (USN: 4RA24CS028), from Kodagu. Building multilingual AI assistants, privacy-first web apps like Snap Vanish, and full-stack portals with Flask, PHP, MySQL &amp; OpenCV.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a type="button" class="btn btn-lg btn-light fw-bold px-4" href="play_info.html">&#9654; Play Information</a>
+            <a href="resume.html" class="btn btn-lg btn-outline-light px-4">View Resume</a>
+            <a href="#about" class="btn btn-lg btn-dark border-secondary px-3">About Me</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="hero-portrait-stage">
+            <img src="images/portrait.png" alt="DEEPTHI LH" onerror="this.src='images/intro_portrait.jpg'">
+            <div class="float-pill p1"><div class="fw-bold text-info">Full-Stack Dev</div><div class="small text-secondary">RIT Hassan &bull; 5th Sem</div></div>
+            <div class="float-pill p2"><div class="fw-bold" style="color:#d8b4fe;">8+ Originals</div><div class="small text-secondary">AI &bull; Web &bull; Vision</div></div>
+            <div class="float-pill p3"><div class="fw-bold text-success">7 Credentials</div><div class="small text-secondary">Python &bull; Flask &bull; MySQL</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="originals" class="py-5">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="small text-danger fw-bold text-uppercase" style="letter-spacing:.18em;">D Originals</div>
+          <h2 class="h3 fw-bold mb-0">Featured Projects &amp; Concepts</h2>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="reel-arrow" data-scroll-target="originalsTrack" data-dir="-1">&#8249;</button>
+          <button type="button" class="reel-arrow" data-scroll-target="originalsTrack" data-dir="1">&#8250;</button>
+        </div>
+      </div>
+      <div class="reels-track" id="originalsTrack"></div>
+    </div>
+  </section>
+
+  <section id="moments" class="py-5">
+    <div class="container">
+      <h2 class="h3 fw-bold mb-4">Achievements</h2>
+      <div class="row g-4">
+        <div class="col-md-4"><div class="award-card"><div class="laurel-tag">&#10022; Hackathon &#10022;</div><h3 class="h4 fw-bold">CODESTORM-2026</h3><p class="small text-secondary mb-0">GDG on Campus, RIT Hassan (Cert CS26171).</p></div></div>
+        <div class="col-md-4"><div class="award-card"><div class="laurel-tag">&#10022; Fellowship &#10022;</div><h3 class="h4 fw-bold">OASIS INFOBYTE</h3><p class="small text-secondary mb-0">Web Development &amp; Designing Internship (OIB/R2/IP2701).</p></div></div>
+        <div class="col-md-4"><div class="award-card"><div class="laurel-tag">&#10022; Competition &#10022;</div><h3 class="h4 fw-bold">TECHNOVATE-26</h3><p class="small text-secondary mb-0">Inter-collegiate Codothon at RIT Hassan.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="py-5">
+    <div class="container">
+      <div class="starring-card">
+        <div class="row g-0">
+          <div class="col-lg-4 starring-left">
+            <img src="images/portrait.png" alt="DEEPTHI LH" onerror="this.src='images/intro_portrait.jpg'">
+            <div class="starring-caption">
+              <div><div class="small text-danger fw-bold text-uppercase">About Me</div><div class="h4 fw-bold mb-0">DEEPTHI LH</div></div>
+              <span class="tech-pill mb-0">4RA24CS028</span>
+            </div>
+          </div>
+          <div class="col-lg-8 p-4 p-md-5 story-prose">
+            <div class="small text-warning fw-bold text-uppercase mb-2" style="letter-spacing:.18em;">The Full Story</div>
+            <p>I am <strong>DEEPTHI LH</strong>, born on 3rd May 2006 in Kodagu, Karnataka, and currently pursuing my 5th semester of B.E. in Computer Science and Engineering at <strong>Rajeev Institute of Technology, Hassan</strong> (USN: 4RA24CS028). My academic foundation was shaped at SKS English Medium High School, Kodlipet (<strong>94.88%</strong>) and BGS PU College, Periyapatna (<strong>93%</strong>).</p>
+            <p>I enjoy taking full-stack web and AI applications from local database schema design and debugging through to cloud deployment on Render. My builds include privacy-first tools like <strong>Snap Vanish</strong>, multilingual chatbots like <strong>SchemeSathi AI</strong> and <strong>NEXA AI</strong>, campus platforms like <strong>CampusNaukri</strong> and <strong>JDG Club Portal</strong>, and computer vision systems like <strong>AI Smart Attendance</strong>.</p>
+            <div class="mb-3">
+              <span class="tech-pill">HTML5</span><span class="tech-pill">CSS3</span><span class="tech-pill">JavaScript</span><span class="tech-pill">Bootstrap 5</span><span class="tech-pill">Python</span><span class="tech-pill">Flask</span><span class="tech-pill">Django</span><span class="tech-pill">PHP</span><span class="tech-pill">MySQL</span><span class="tech-pill">SQLite</span><span class="tech-pill">OpenCV</span><span class="tech-pill">Git &amp; GitHub</span>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="resume.html" class="btn btn-danger fw-bold">Open Full Resume &amp; Biodata</a>
+              <a href="assets/resume/Deepthi_L_H_Resume.pdf" download class="btn btn-outline-light">Download Resume PDF</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certified" class="py-5">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="h3 fw-bold mb-0">Certificates &bull; 7 Credentials</h2>
+          <div class="small text-secondary">Scroll right &rarr; click View Certificate to open on a dedicated page</div>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="reel-arrow" data-scroll-target="certsTrack" data-dir="-1">&#8249;</button>
+          <button type="button" class="reel-arrow" data-scroll-target="certsTrack" data-dir="1">&#8250;</button>
+        </div>
+      </div>
+      <div class="reels-track" id="certsTrack"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-5">
+    <div class="container">
+      <div class="contact-card">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-5">
+            <div class="small text-warning fw-bold text-uppercase mb-1">Get In Touch</div>
+            <h2 class="h2 fw-bold mb-2">Contact Me</h2>
+            <p class="text-secondary small mb-0">Reach out anytime for internships, collaborations, or tech conversations.</p>
+          </div>
+          <div class="col-lg-7">
+            <div class="d-grid gap-2">
+              <a class="contact-channel" href="mailto:deepthihalappa621@gmail.com"><span><strong>Email</strong> &bull; deepthihalappa621@gmail.com</span><span>&#8599;</span></a>
+              <a class="contact-channel" href="https://github.com/deepthihalappa621-beep" target="_blank" rel="noopener"><span><strong>GitHub</strong> &bull; deepthihalappa621-beep</span><span>&#8599;</span></a>
+              <a class="contact-channel" href="https://www.linkedin.com/in/deepthi-halappa-a84998334?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener"><span><strong>LinkedIn</strong> &bull; deepthi-halappa-a84998334</span><span>&#8599;</span></a>
+              <a class="contact-channel" href="https://www.instagram.com/deepthi_halappa?utm_source=qr&amp;dmpr=MTZsbWp3bDRjN2Q4YQ==" target="_blank" rel="noopener"><span><strong>Instagram</strong> &bull; @deepthi_halappa</span><span>&#8599;</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-4 border-top border-secondary border-opacity-25 text-center small text-secondary">
+    &copy; 2026 DEEPTHI LH &bull; Rajeev Institute of Technology, Hassan
+  </footer>
+
+    <div id="episodePlayer" class="episode-player d-none">
+    <div class="episode-player-bg"></div>
+    <div class="ep-seg-wrap">
+      <div class="ep-seg"><i></i></div><div class="ep-seg"><i></i></div><div class="ep-seg"><i></i></div>
+      <div class="ep-seg"><i></i></div><div class="ep-seg"><i></i></div><div class="ep-seg"><i></i></div><div class="ep-seg"><i></i></div>
+    </div>
+    <div class="ep-center">
+      <div class="small fw-bold text-danger mb-2" style="letter-spacing:.26em;" id="epTag"></div>
+      <div class="ep-big" id="epTitle"></div>
+      <div class="fs-5 text-light opacity-90 mt-3" id="epSub"></div>
+      <div class="small text-secondary mt-2" id="epMeta"></div>
+    </div>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3" style="position:relative;z-index:2;">
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="btn btn-sm btn-outline-light" id="epPrev">&#8249; Prev</button>
+        <button type="button" class="btn btn-sm btn-danger fw-bold px-3" id="epToggle">Pause</button>
+        <button type="button" class="btn btn-sm btn-outline-light" id="epNext">Next &#8250;</button>
+        <span class="small text-secondary ms-2 d-none d-sm-inline">SPACE &bull; &larr; &rarr; &bull; ESC</span>
+      </div>
+      <button type="button" class="btn btn-light fw-bold rounded-pill px-4" id="epClose">BACK TO BROWSE</button>
+    </div>
+  </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/series.js"></script>
+<script src="js/intro_video.js"></script>
+<script>(function(){function enterHome(){var s=document.getElementById("introSplash");var p=document.getElementById("episodePlayer");if(p)p.classList.add("d-none");if(s){s.classList.add("hide");setTimeout(function(){s.style.display="none";},750);}}window.addEventListener("load",function(){setTimeout(enterHome,2600);});document.addEventListener("DOMContentLoaded",function(){var p=document.getElementById("episodePlayer");if(p)p.classList.add("d-none");var b=document.getElementById("skipIntroBtn");if(b)b.addEventListener("click",enterHome);});})();</script>
+<script id="dphSplashFix">(function(){function go(){var a=document.getElementById("introSplash");var b=document.getElementById("episodePlayer");if(b)b.classList.add("d-none");if(a){a.classList.add("hide");a.style.opacity="0";a.style.pointerEvents="none";setTimeout(function(){a.style.display="none";},350);}}setTimeout(go,2200);window.addEventListener("load",function(){setTimeout(go,2200);});document.addEventListener("click",function(e){if(e.target&&e.target.id==="skipIntroBtn")go();});})();</script>
+</body>
+</html>
+
+
+
+

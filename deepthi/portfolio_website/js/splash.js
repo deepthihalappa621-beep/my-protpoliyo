@@ -1,0 +1,1 @@
+﻿document.addEventListener("DOMContentLoaded",function(){var sp=document.getElementById("introSplash");if(!sp)return;setTimeout(function(){sp.classList.add("hide");},2600);setTimeout(function(){sp.remove();},3550);});

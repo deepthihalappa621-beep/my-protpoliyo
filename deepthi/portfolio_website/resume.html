@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>DPH - Resume &amp; Biodata</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="css/style.css"/><style>.resume-sheet{background:#0e090c;border:1px solid rgba(239,35,60,.45);border-radius:20px;padding:36px;max-width:980px;margin:0 auto}.resume-photo{width:155px;height:185px;object-fit:cover;border-radius:14px;border:2px solid rgba(239,35,60,.6)}.resume-h{color:#ff5a6e;font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid rgba(239,35,60,.35);padding-bottom:6px;margin:24px 0 12px}@media print{.no-print{display:none!important}body{background:#fff!important;color:#111!important}.resume-sheet{background:#fff!important;color:#111!important;border:0!important}}</style>
+    <style>
+      body {
+        background: radial-gradient(circle at 12% 16%, rgba(255, 79, 163, 0.42), transparent 44%),
+        radial-gradient(circle at 88% 82%, rgba(20, 241, 217, 0.34), transparent 46%),
+        radial-gradient(circle at 60% 10%, rgba(251, 191, 36, 0.22), transparent 38%),
+        linear-gradient(135deg, #160529 0%, #19123d 48%, #052630 100%) !important;
+        background-attachment: fixed !important;
+        color: #fff !important;
+      }
+      h1, h2, h3, h4, strong { font-weight: 800 !important; }
+    </style>
+    
+
+<style>
+  body {
+    background:
+      radial-gradient(circle at 12% 16%, rgba(255, 79, 163, 0.38), transparent 44%),
+      radial-gradient(circle at 88% 82%, rgba(20, 241, 217, 0.30), transparent 46%),
+      linear-gradient(135deg, #160529 0%, #19123d 48%, #052630 100%) !important;
+    background-attachment: fixed !important;
+    color: #fff !important;
+  }
+</style>
+
+
+<style>
+  body {
+    background:
+      radial-gradient(circle at 12% 16%, rgba(255, 79, 163, 0.36), transparent 44%),
+      radial-gradient(circle at 88% 82%, rgba(20, 241, 217, 0.28), transparent 46%),
+      linear-gradient(135deg, #160529 0%, #19123d 48%, #052630 100%) !important;
+    background-attachment: fixed !important;
+  }
+</style>
+
+</head><body>
+
+  <div id="resumeHeaderSheet" style="max-width:960px;margin:24px auto 18px;padding:24px 28px;border-radius:22px;background:rgba(12,14,30,.72);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);display:flex;flex-wrap:wrap;align-items:center;gap:24px;">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+      <div style="width:144px;height:176px;border-radius:18px;overflow:hidden;border:2px solid rgba(255,138,200,.8);box-shadow:0 16px 40px rgba(0,0,0,.55);background:#1b0b2e;">
+        <img id="resumePortrait" src="images/dph_play_info.jpg" alt="DEEPTHI LH" style="width:100%;height:100%;object-fit:cover;object-position:top center;">
+      </div>
+      <label class="btn btn-sm btn-outline-light rounded-pill px-3 mb-0" style="font-size:.76rem;cursor:pointer;">
+        Choose Photo
+        <input type="file" id="resumePhotoInput" accept="image/*" hidden>
+      </label>
+    </div>
+    <div style="flex:1;min-width:240px;">
+      <div style="font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:#f9a8d4;font-weight:800;margin-bottom:4px;">Curriculum Vitae &bull; D Series</div>
+      <h1 style="margin:0 0 6px;font-size:2.2rem;font-weight:800;background:linear-gradient(90deg,#fff,#fbcfe8,#99f6e4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">DEEPTHI LH (DPH)</h1>
+      <div style="font-size:.98rem;font-weight:700;color:#e2e8f0;margin-bottom:6px;">USN: 4RA24CS028 &bull; B.E. CSE (5th Sem) &bull; Rajeev Institute of Technology, Hassan</div>
+      <div style="font-size:.9rem;color:#cbd5e1;">Born 3rd May 2006 &bull; Kodagu, Karnataka &bull; deepthihalappa621@gmail.com</div>
+      <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
+        <a href="index.html" class="btn btn-sm btn-outline-light rounded-pill px-3">&larr; Home</a>
+        <a href="play_info.html" class="btn btn-sm btn-light fw-bold text-dark rounded-pill px-3">Play Information</a>
+        <a href="certificate.html" class="btn btn-sm btn-outline-info rounded-pill px-3">Certificates</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var img = document.getElementById("resumePortrait");
+      var saved = localStorage.getItem("dph_play_photo_override");
+      var list = ["images/dph_play_info.jpg","images/intro_portrait.jpg","images/portrait.png","images/portrait.jpg","images/profile.jpg"];
+      var i = 0;
+      if (saved) img.src = saved;
+      img.addEventListener("error", function(){ if (i < list.length) img.src = list[i++]; });
+      document.getElementById("resumePhotoInput").addEventListener("change", function(e){
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        var rd = new FileReader();
+        rd.onload = function(){
+          localStorage.setItem("dph_play_photo_override", rd.result);
+          img.src = rd.result;
+        };
+        rd.readAsDataURL(f);
+      });
+    })();
+  </script>
+<nav class="navbar navbar-cinema scrolled no-print"><div class="container"><a class="brand-mark" href="index.html">DPH<span>.</span>LH</a><div class="d-flex gap-2"><a class="btn btn-sm btn-cinema-outline" href="index.html">Home</a><button class="btn btn-sm btn-cinema-primary" onclick="window.print()">Print / Save PDF</button></div></div></nav><main class="container" style="padding-top:105px;padding-bottom:60px">
+<div class="container pt-4">
+    
+    </div><div class="resume-sheet"><div class="d-flex flex-wrap justify-content-between align-items-center gap-4 pb-4 border-bottom border-secondary border-opacity-25"><div><div class="section-eyebrow mb-1">Resume &amp; Biodata (Fresher)</div><h1 class="display-5 fw-bold mb-1">DEEPTHI LH (DPH)</h1><div class="text-danger fw-semibold">B.E. Computer Science &amp; Engineering - 5th Sem (3rd Year)</div><div class="small text-secondary mt-1">Rajeev Institute of Technology, Hassan | USN: 4RA24CS028 | deepthihalappa621@gmail.com</div></div><div class="d-flex flex-column align-items-center gap-2">
+  <img id="resumePortraitImg" src="images/dph_play_info.jpg" alt="DEEPTHI LH" style="width:156px;height:192px;object-fit:cover;object-position:top center;border-radius:18px;border:2px solid rgba(244,114,182,.75);background:#1b0b2e;">
+  <label class="btn btn-sm btn-outline-light rounded-pill px-3 mb-0" style="font-size:.75rem;cursor:pointer;">
+    Choose Photo
+    <input type="file" id="resumePhotoPicker" accept="image/*" hidden>
+  </label>
+</div>
+<script>
+(function(){
+  var img = document.getElementById("resumePortraitImg");
+  if (!img) return;
+  var saved = localStorage.getItem("dph_play_photo_override");
+  var files = ["images/dph_play_info.jpg","images/intro_portrait.jpg","images/portrait.png","images/portrait.jpg","images/profile.jpg"];
+  var idx = 0;
+  if (saved) img.src = saved;
+  img.addEventListener("error", function(){
+    idx += 1;
+    if (idx < files.length) img.src = files[idx];
+  });
+  var picker = document.getElementById("resumePhotoPicker");
+  if (picker) {
+    picker.addEventListener("change", function(e){
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function(){
+        localStorage.setItem("dph_play_photo_override", rd.result);
+        img.src = rd.result;
+      };
+      rd.readAsDataURL(f);
+    });
+  }
+})();
+</script></div><div class="resume-h">Objective</div><p class="text-secondary mb-0">Fresher CSE student (5th Sem) at Rajeev Institute of Technology, Hassan, with no past work experience, focused on full-stack web development and AI-assisted applications.</p><div class="resume-h">Education &amp; Entrance Scores</div><ul class="text-secondary mb-0"><li><strong>B.E. CSE (5th Sem)</strong> - Rajeev Institute of Technology, Hassan (VTU) | USN: 4RA24CS028</li><li><strong>PU College (12th - 93%)</strong> - BGS PU College, Periyapatna</li><li><strong>Schooling (10th - 94.88%)</strong> - SKS English Medium High School, Kodagu, Kodlipet</li><li><strong>Entrance Benchmarks</strong> - KCET: ~50,000 rank | NEET: ~1,00,000+ rank | JEE: 64%</li></ul><div class="resume-h">Skills</div><p class="text-secondary mb-0">HTML5, CSS3, JavaScript, Bootstrap 5, jQuery, Python, Flask, Django, PHP, Java, MySQL, SQLite, OpenCV, Git &amp; GitHub, Problem Solving, Communication, Teamwork, Leadership, Creativity</p><div class="resume-h">Projects</div><p class="text-secondary mb-0">Snap Vanish, SchemeSathi AI, NEXA AI, CampusNaukri, AI Smart Attendance, Kodagu EcoTrail Planner (Concept), StudyPulse Notes Vault (Prototype)</p><div class="resume-h">Personal Biodata</div><div class="row small text-secondary g-2"><div class="col-sm-6"><strong>Name:</strong> DPH</div><div class="col-sm-6"><strong>DOB:</strong> 3rd May 2006</div><div class="col-sm-6"><strong>Origin:</strong> Kodagu, Karnataka</div><div class="col-sm-6"><strong>Experience:</strong> Fresher (No past experience)</div><div class="col-sm-6"><strong>College:</strong> Rajeev Institute of Technology, Hassan</div><div class="col-sm-6"><strong>Email:</strong> deepthihalappa621@gmail.com</div><div class="col-sm-6"><strong>GitHub:</strong> github.com/DPHhalappa621-beep</div><div class="col-sm-6"><strong>LinkedIn:</strong> linkedin.com/in/DPH-halappa-a84998334</div><div class="col-sm-6"><strong>Instagram:</strong> @DPH_halappa</div></div></div></main></body></html>
+
+
+
+
+
